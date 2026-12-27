@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Roam Beirut - Places</title>
+    <meta name="description"
+        content="Explore the best places in Beirut. Browse landmarks, museums, parks, restaurants, and shopping destinations.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="assets/RoamBeiruticon.png">
+</head>
+
+<body>
+    <header id="header">
+        <a href="index.html">
+            <img src="assets/RoamBeirutLogo-Transparent.png" id="logo" alt="Roam Beirut logo">
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <div>
+                    <li><a href="index.html" class="nav-link"> Home</a></li>
+                    <li><a href="places.html" class="nav-link active"> Places</a></li>
+                    <li><a href="discover.html" class="nav-link"> Forecast</a></li>
+                    <li><a href="contact.html" class="nav-link"> Contact</a></li>
+                </div>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section id="places-hero">
+            <div class="hero-content">
+                <h1>Explore Beirut</h1>
+                <p>Browse and discover the best places across the vibrant capital of Lebanon — from iconic landmarks
+                    and world-class museums to lush parks, beloved restaurants, and bustling shopping destinations.</p>
+            </div>
+        </section>
+
+        <section id="places-section">
+            <h2>All Places</h2>
+            <p class="places-intro">Use the search bar to find places by name, or filter by category to narrow down
+                your results.</p>
+
+            <div class="places-controls">
+                <input type="text" id="search-input" class="search-input" placeholder="Search places by name..."
+                    oninput="filterCards()">
+
+                <div class="filter-buttons">
+                    <button class="filter-button active" id="filter-all">All</button>
+                    <button class="filter-button" id="filter-landmarks">Landmarks</button>
+                    <button class="filter-button" id="filter-museums">Museums</button>
+                    <button class="filter-button" id="filter-parks">Parks</button>
+                    <button class="filter-button" id="filter-restaurants">Restaurants</button>
+                    <button class="filter-button" id="filter-shopping">Shopping</button>
+                </div>
+            </div>
+
+            <p id="no-results" class="no-results-message">No places found. Try a different search or filter.</p>
+
+            <div id="places-grid" class="places-grid">
+                <div class="place-card">
+                    <img src="assets/mohammad al-amin mosque.jpg" alt="Mohammad Al-Amin Mosque">
+                    <div class="card-content">
+                        <h3>Mohammad Al-Amin Mosque</h3>
+                        <p class="card-category">Museums</p>
+                        <p class="card-rating">⭐ 4.8 / 5</p>
+                        <p class="card-description">A stunning Sunni mosque located in the heart of downtown Beirut, the Mohammad Al-Amin Mosque is known for its grand blue...</p>
+                        <div class="card-actions">
+                            <a href="details.html?id=4" class="details-link">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card">
+                    <img src="assets/rouche rocks/RaoucheRocks3.jpg" alt="Raouche Rocks">
+                    <div class="card-content">
+                        <h3>Raouche Rocks</h3>
+                        <p class="card-category">Landmarks</p>
+                        <p class="card-rating">⭐ 4.7 / 5</p>
+                        <p class="card-description">The Raouche Rocks, also known as the Pigeon Rocks, are two massive limestone formations rising approximately 60 meters...</p>
+                        <div class="card-actions">
+                            <a href="details.html?id=1" class="details-link">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card">
+                    <img src="assets/NationalMuseum.jpg" alt="National Museum of Beirut">
+                    <div class="card-content">
+                        <h3>National Museum of Beirut</h3>
+                        <p class="card-category">Museums</p>
+                        <p class="card-rating">⭐ 4.6 / 5</p>
+                        <p class="card-description">The National Museum of Beirut is the principal museum of archaeology in Lebanon. Located on the intersection of Damascus...</p>
+                        <div class="card-actions">
+                            <a href="details.html?id=3" class="details-link">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card">
+                    <img src="assets/martyr square/Martyrsquare1.jpg" alt="Martyrs' Square">
+                    <div class="card-content">
+                        <h3>Martyrs' Square</h3>
+                        <p class="card-category">Landmarks</p>
+                        <p class="card-rating">⭐ 4.5 / 5</p>
+                        <p class="card-description">Martyrs' Square, known locally as Sahat al-Shouhada, is one of the most historically significant public spaces in Beirut,...</p>
+                        <div class="card-actions">
+                            <a href="details.html?id=2" class="details-link">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card">
+                    <img src="assets/al-beiruti.jpg" alt="Al Beiruti">
+                    <div class="card-content">
+                        <h3>Al Beiruti</h3>
+                        <p class="card-category">Restaurants</p>
+                        <p class="card-rating">⭐ 4.5 / 5</p>
+                        <p class="card-description">A popular Lebanese restaurant known for its authentic mezze, grilled meats, and warm hospitality. Al Beiruti offers a true...</p>
+                        <div class="card-actions">
+                            <a href="details.html?id=6" class="details-link">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card">
+                    <img src="assets/Sanayeh-Garden.jpg" alt="Sanayeh Garden">
+                    <div class="card-content">
+                        <h3>Sanayeh Garden</h3>
+                        <p class="card-category">Parks</p>
+                        <p class="card-rating">⭐ 4.4 / 5</p>
+                        <p class="card-description">A peaceful urban park in the heart of Beirut, Sanayeh Garden offers shaded walkways, fountains, and a playground. Establ...</p>
+                        <div class="card-actions">
+                            <a href="details.html?id=5" class="details-link">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card">
+                    <img src="assets/city-centre-beirut.jpg" alt="City Centre Beirut">
+                    <div class="card-content">
+                        <h3>City Centre Beirut</h3>
+                        <p class="card-category">Shopping</p>
+                        <p class="card-rating">⭐ 4.4 / 5</p>
+                        <p class="card-description">One of the largest shopping malls in Lebanon, City Centre Beirut offers over 200 stores, a cinema, entertainment zone, a...</p>
+                        <div class="card-actions">
+                            <a href="details.html?id=8" class="details-link">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card">
+                    <img src="assets/BeirutSouks.jpg" alt="Beirut Souks">
+                    <div class="card-content">
+                        <h3>Beirut Souks</h3>
+                        <p class="card-category">Shopping</p>
+                        <p class="card-rating">⭐ 4.3 / 5</p>
+                        <p class="card-description">A beautifully reconstructed open-air shopping district in downtown Beirut, featuring international brands, local boutiques...</p>
+                        <div class="card-actions">
+                            <a href="details.html?id=7" class="details-link">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h4>Roam Beirut</h4>
+                <p>Your official guide to discovering the vibrant heart of the Levant.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="places.html">Places</a></li>
+                    <li><a href="discover.html">Forecast</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>Email: info@roambeirut.com</p>
+                <p>Phone: +961 1 234 567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Roam Beirut. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="places.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Roam Beirut - Discover</title>
+    <meta name="description"
+        content="Discover Beirut's live weather forecast. Plan your trip with up-to-date weather data for Lebanon's capital.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="assets/RoamBeiruticon.png">
+</head>
+
+<body>
+    <header id="header">
+        <a href="index.html">
+            <img src="assets/RoamBeirutLogo-Transparent.png" id="logo" alt="Roam Beirut logo">
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <div>
+                    <li><a href="index.html" class="nav-link"> Home</a></li>
+                    <li><a href="places.html" class="nav-link"> Places</a></li>
+                    <li><a href="discover.html" class="nav-link active"> Forecast</a></li>
+                    <li><a href="contact.html" class="nav-link"> Contact</a></li>
+                </div>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section id="discover-hero">
+            <div class="hero-content">
+                <h1>Discover Beirut</h1>
+                <p>Live 8-day weather forecast for Beirut, Lebanon — powered by Open-Meteo.</p>
+            </div>
+        </section>
+
+        <section id="discover-section">
+            <h2 id="discover-heading">Beirut Weather Forecast</h2>
+            <p class="discover-intro">Fetched in real-time from the Open-Meteo API. Each card shows a day's forecast
+                including temperature, precipitation, and weather conditions.</p>
+
+            <div class="discover-controls">
+                <button id="refresh-btn" class="refresh-button">
+                    &#8635; Refresh Data
+                </button>
+                <p id="last-updated" class="last-updated"></p>
+            </div>
+
+            <p id="loading-msg" class="loading-message">Loading weather data...</p>
+            <p id="error-msg" class="error-api-message"></p>
+            <div id="weather-grid" class="weather-grid"></div>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h4>Roam Beirut</h4>
+                <p>Your official guide to discovering the vibrant heart of the Levant.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="places.html">Places</a></li>
+                    <li><a href="discover.html">Forecast</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>Email: info@roambeirut.com</p>
+                <p>Phone: +961 1 234 567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Roam Beirut. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="discover.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,422 @@
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+#header {
+    background-color: rgb(105, 50, 60);
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+#logo {
+    max-width: 100%;
+    height: auto;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: row;
+    gap: 1.2rem;
+    padding: 1rem;
+    list-style-type: none;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: rgb(235, 233, 206);
+    font-size: 18px;
+    font-weight: bold;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    transition: 0.3s;
+    padding-bottom: 2px;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: white;
+    border-bottom: 2px solid rgb(197, 94, 5);
+}
+
+
+/* ==========================================================================
+   Contact Hero Section
+   ========================================================================== */
+/* Contact Hero, the background image and the heading */
+#contact-hero {
+    background-image: url('assets/Beirut-Rouche.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    height: 40vh;
+    /*to make it look like cropped from home page*/
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+#contact-hero .hero-content {
+    background-color: rgba(2, 2, 2, 0.371);
+    color: rgb(237, 236, 235);
+    text-align: center;
+    padding: 2rem;
+    border-radius: 15px;
+    max-width: 800px;
+}
+
+#contact-hero .hero-content h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 15px;
+    font-family: Georgia, serif;
+}
+
+#contact-hero .hero-content p {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.6;
+}
+
+
+/* ==========================================================================
+   Contact Information Section
+   ========================================================================== */
+/* Contact Info Section */
+#contact-info-section {
+    padding: 2rem;
+    background-color: rgb(249, 248, 243);
+    text-align: center;
+}
+
+#contact-info-section h2 {
+    font-size: 2.2rem;
+    color: rgb(84, 37, 43);
+    font-family: Georgia, serif;
+    margin-bottom: 2rem;
+    display: inline-block;
+    /*to not make the line through the whole screen because inline block takes up only the content width */
+    border-bottom: 3px solid rgb(197, 94, 5);
+    /*to make a border under the heading */
+    padding-bottom: 10px;
+}
+
+.contact-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* ==========================================================================
+   Team Grid
+   ========================================================================== */
+/* Team Grid */
+.team-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.team-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    transition: transform 0.3s, box-shadow 0.3s;
+
+    text-align: center;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.team-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    /*to preserve aspect ratio*/
+}
+
+.team-card .card-content {
+    padding: 1.5rem;
+}
+
+.team-card .card-content h3 {
+    color: rgb(84, 37, 43);
+    font-size: 1.3rem;
+    font-family: Georgia, serif;
+    margin-bottom: 0.5rem;
+}
+
+.team-card .card-content p {
+    color: #444;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================================
+   Contact Form
+   ========================================================================== */
+/* Contact Form */
+.contact-form-container {
+    text-align: left;
+    background-color: white;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.contact-form-container h3 {
+    color: rgb(84, 37, 43);
+    font-size: 1.8rem;
+    font-family: Georgia, serif;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    color: rgb(84, 37, 43);
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid rgb(235, 233, 206);
+    border-radius: 5px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 1rem;
+    color: #444;
+
+    transition: border-color 0.3s;
+
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: rgb(197, 94, 5);
+}
+
+.form-group textarea {
+    resize: vertical;
+    /*to allow users to adjust the height of the textarea if needed only vertically*/
+}
+
+.error-message {
+    /*initially hidden, shown when validation fails with JS*/
+    display: block;
+    color: rgb(180, 30, 30);
+    font-size: 0.9rem;
+    font-family: Georgia, serif;
+    margin-top: 0.3rem;
+}
+
+.form-group input.input-error,
+.form-group textarea.input-error {
+    border-color: rgb(180, 30, 30);
+}
+
+.submit-button {
+    display: inline-block;
+    background-color: #795033e6;
+    color: rgb(255, 255, 255);
+    padding: 1rem 1.5rem;
+    border: 1px solid rgb(0, 0, 0);
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-family: Georgia, serif;
+    text-decoration: none;
+    border-radius: 5px;
+    width: 100%;
+    cursor: pointer;
+
+    transition: background-color 0.3s ease;
+}
+
+.submit-button:hover {
+    background-color: #472f1ee6;
+}
+
+.form-note {
+    color: #444;
+    font-size: 0.95rem;
+    font-family: Georgia, serif;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.success-message {
+    /*initially hidden, shown after successful form submission with JS*/
+    display: none;
+    color: rgb(30, 130, 50);
+    font-size: 1.1rem;
+    font-family: Georgia, serif;
+    text-align: center;
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: rgba(30, 130, 50, 0.1);
+    border-radius: 5px;
+}
+
+
+/* ==========================================================================
+   Footer Section
+   ========================================================================== */
+/* Footer Section */
+#footer {
+    background-color: rgb(84, 37, 43);
+    color: rgb(235, 233, 206);
+    padding: 3rem 2rem 1rem 2rem;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-align: left;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-bottom: 2rem;
+}
+
+.footer-info h4,
+.footer-links h4,
+.footer-contact h4 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: rgb(255, 255, 255);
+}
+
+.footer-info p,
+.footer-contact p {
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.footer-links ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: rgb(235, 233, 206);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(235, 233, 206, 0.3);
+    padding-top: 1rem;
+}
+
+
+/* ==========================================================================
+   Media Queries: Tablet
+   ========================================================================== */
+/* Tablet breakpoint */
+@media(min-width: 764px) {
+
+    #header {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+    }
+
+    .nav-links div li {
+        display: inline-block;
+        gap: 1rem;
+    }
+
+    .nav-links div {
+        display: flex;
+
+        gap: 1rem;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-layout {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .team-grid {
+        flex: 3;
+    }
+
+    .contact-form-container {
+        flex: 2;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+
+/* ==========================================================================
+   Media Queries: Desktop
+   ========================================================================== */
+/* Desktop breakpoint */
+@media (min-width: 1024px) {
+
+    .team-card img {
+        height: 280px;
+    }
+
+}

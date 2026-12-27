@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Place Details - Roam Beirut</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="assets/RoamBeiruticon.png">
+</head>
+
+<body>
+    <header id="header">
+        <a href="index.html">
+            <img src="assets/RoamBeirutLogo-Transparent.png" id="logo" alt="Roam Beirut logo">
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <div>
+                    <li><a href="index.html" class="nav-link"> Home</a></li>
+                    <li><a href="places.html" class="nav-link"> Places</a></li>
+                    <li><a href="discover.html" class="nav-link"> Forecast</a></li>
+                    <li><a href="contact.html" class="nav-link"> Contact</a></li>
+                </div>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section id="details-section">
+            <div class="details-header">
+                <h1 id="place-name">Loading...</h1>
+                <div class="details-meta">
+                    <span class="details-category" id="place-category"></span>
+                    <span class="details-rating" id="place-rating"></span>
+                </div>
+            </div>
+
+            <div class="details-image">
+                <img id="place-image" src="" alt="">
+            </div>
+
+            <div class="details-description">
+                <h2>About This Place</h2>
+                <p id="place-description"></p>
+            </div>
+
+            <div class="details-info">
+                <h2>Information</h2>
+                <div class="info-row" id="row-location">
+                    <span class="info-label">Location</span>
+                    <span class="info-value" id="place-location"></span>
+                </div>
+                <div class="info-row" id="row-hours">
+                    <span class="info-label">Opening Hours</span>
+                    <span class="info-value" id="place-hours"></span>
+                </div>
+                <div class="info-row" id="row-fee">
+                    <span class="info-label">Entry Fee</span>
+                    <span class="info-value" id="place-fee"></span>
+                </div>
+                <div class="info-row" id="row-contact">
+                    <span class="info-label">Contact</span>
+                    <span class="info-value" id="place-contact"></span>
+                </div>
+            </div>
+
+            <a href="places.html" class="back-link">&larr; Back to Places</a>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h4>Roam Beirut</h4>
+                <p>Your official guide to discovering the vibrant heart of the Levant.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="places.html">Places</a></li>
+                    <li><a href="discover.html">Forecast</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>Email: info@roambeirut.com</p>
+                <p>Phone: +961 1 234 567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Roam Beirut. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="places-data.js"></script>
+    <script>
+        var params = new URLSearchParams(window.location.search);
+        var placeId = parseInt(params.get('id'), 10);
+        var place = placesData.find(function (p) { return p.id === placeId; });
+
+        if (!place) {
+            window.location.href = 'places.html';
+        } else {
+            document.title = place.name + ' - Roam Beirut';
+            document.getElementById('place-name').textContent = place.name;
+            document.getElementById('place-category').textContent = 'Category: ' + place.category;
+            document.getElementById('place-rating').textContent = '⭐ ' + place.rating + ' / 5';
+            document.getElementById('place-image').src = place.image_url;
+            document.getElementById('place-image').alt = place.name;
+            document.getElementById('place-description').textContent = place.description;
+
+            if (place.location) {
+                document.getElementById('place-location').textContent = place.location;
+            } else {
+                document.getElementById('row-location').style.display = 'none';
+            }
+
+            if (place.opening_hours) {
+                document.getElementById('place-hours').textContent = place.opening_hours;
+            } else {
+                document.getElementById('row-hours').style.display = 'none';
+            }
+
+            if (place.entry_fee) {
+                document.getElementById('place-fee').textContent = place.entry_fee;
+            } else {
+                document.getElementById('row-fee').style.display = 'none';
+            }
+
+            if (place.contact_info) {
+                document.getElementById('place-contact').textContent = place.contact_info;
+            } else {
+                document.getElementById('row-contact').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>
